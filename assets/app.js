@@ -88,8 +88,8 @@ inpTel.addEventListener('blur', (e) => {
 // ===============================================
 // CALCULADORA NOMINA RD 2026
 // ===============================================
-const TOPE_AFP = 464460;   // 4 SM cotizables
-const TOPE_SFS = 232230;   // 10 SM cotizables (aprox)
+const TOPE_AFP = 464460;
+const TOPE_SFS = 232230;
 const SM_MIN   = 23223;
 
 const fmt = n => 'RD$ ' + n.toLocaleString('es-DO', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -136,7 +136,7 @@ form.addEventListener('submit', (e) => {
   const telefono = inpTel.value.trim();
   const salario  = Number(inpSalario.value) || 0;
   
-  // Validacion final de TODO
+  // Validacion final
   const errores = [];
   if (nombre.length < 3) errores.push('Nombre invalido');
   if (!validarCedulaRD(cedula)) errores.push('Cedula invalida');
@@ -149,7 +149,7 @@ form.addEventListener('submit', (e) => {
     return;
   }
   
-  // TODO OK - calcular neto y agregar a la tabla
+  // si todo es valido, calcular neto y agregar a la tabla
   const { neto } = calcularNomina(salario);
   const tbody = document.getElementById('tbodyEmpleados');
   const fila = document.createElement('tr');
